@@ -1,0 +1,54 @@
+name: 上报误拦导致功能异常
+description: 开启净跑防护后出现登录失败、验证码无法加载、定位异常或成绩上传失败
+title: "[误拦反馈]: "
+labels: ["rules", "false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        排查误拦的方法：
+        1. 打开 PureRun 底部「实时抓包调试」页，切换筛选条件为「已拦截」。
+        2. 回到「运动世界校园」复现异常操作，切回 PureRun 查看刚出现的红色「已拦截」域名。
+        3. 点击可疑条目选择「临时加入白名单放行」，若功能恢复正常，请将该域名与命中的规则填写在下方。
+
+  - type: dropdown
+    id: broken_feature
+    attributes:
+      label: 受影响的功能
+      options:
+        - 账号密码登录或运营商一键登录
+        - 极验滑动或点选验证码加载
+        - 跑步 GPS 定位或地图渲染
+        - 跑步结束成绩提交与上传
+        - 校区公告、头像或视频资源加载
+        - 其他功能
+    validations:
+      required: true
+
+  - type: textarea
+    id: blocked_domains
+    attributes:
+      label: 被拦截的域名及命中规则
+      description: 填写「实时抓包调试」里看到的被拦域名及对应的匹配规则后缀
+      placeholder: |
+        域名：auth.example.com
+        命中规则：example.com（内置规则 / 远程规则）
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: env_info
+    attributes:
+      label: 运动世界校园版本与网络环境
+      placeholder: "例如：7.3.80，校园网 Wi-Fi（IPv4/IPv6 双栈）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: allow_verification
+    attributes:
+      label: 异常表现与临时放行验证结果
+      description: 描述开启防护时的具体报错提示，以及「临时加入白名单放行」哪个域名后恢复正常
+    validations:
+      required: true

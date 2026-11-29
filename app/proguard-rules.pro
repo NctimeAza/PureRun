@@ -1,0 +1,2 @@
+-keep class io.github.purerun.core.PureRunVpnService { *; }
+-dontwarn kotlinx.coroutines.debug.**

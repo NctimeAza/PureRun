@@ -1,0 +1,58 @@
+# PureRun 核心业务保护白名单 (运动世界校园 com.zjwh.android_wh_physicalfitness)
+# 匹配规则：小写域名后缀匹配（如 iydsj.com 同时保护 iydsj.com 与 *.iydsj.com）
+# 用途：防止在实时抓包调试或导入自定义规则时误拦跑步定位、人脸抽检、验证码、登录及成绩上传域名
+
+# 运动世界校园核心业务后端与华为云/阿里云媒体存储桶
+iydsj.com
+gxapp-vedio.obs.cn-east-3.myhuaweicloud.com
+gxapp-images.obs.cn-east-3.myhuaweicloud.com
+iydsj-hbase-hot.obs.cn-east-3.myhuaweicloud.com
+gxapp-vedio.oss-cn-qingdao.aliyuncs.com
+gxapp-images.oss-cn-qingdao.aliyuncs.com
+lptiyu.com
+boxkj.com
+
+# 高德地图与跑步 GPS 轨迹定位
+amap.com
+autonavi.com
+
+# 极验行为验证码（登录与防刷校验）
+geetest.com
+geevisit.com
+gsensebot.com
+
+# 跑步人脸识别抽检（百度智能云人脸核验接口，勿与百度联盟广告混淆）
+aip.baidubce.com
+
+# 跑步语音播报与阿里云时钟同步
+nls-router-one.cn-shanghai.aliyuncs.com
+ntp2.aliyun.com
+
+# 运营商本机号码一键登录（移动 / 联通 / 电信 / 卓信 / 友盟免密）
+cmpassport.com
+i139.cn
+10010.com
+wosms.cn
+189.cn
+id6.me
+mobileservice.cn
+ccidcall.cn
+ai.login.umeng.com
+oauth2.umeng.com
+utoken.umeng.com
+
+# 第三方账号授权、分享与支付（微信 / QQ互联 / 支付宝）
+weixin.qq.com
+openmobile.qq.com
+graph.qq.com
+tauth.qq.com
+connect.qq.com
+alipay.com
+alipay.net
+alipaydev.com
+
+# 消息推送通道（个推）
+getui.com
+getui.net
+gepush.com
+igexin.com
